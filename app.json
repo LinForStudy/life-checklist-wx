@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/scenario-library/scenario-library",
+    "pages/mine/mine",
+    "pages/mine-list/mine-list",
+    "pages/scenario-editor/scenario-editor",
+    "pages/checklist/checklist",
+    "pages/share/share"
+  ],
+  "window": {
+    "navigationBarTitleText": "清单小帮手",
+    "navigationBarBackgroundColor": "#F7F3EA",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F3EA"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#6F746F",
+    "selectedColor": "#14785F",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/scenario-library/scenario-library",
+        "text": "场景库"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

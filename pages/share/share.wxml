@@ -1,0 +1,46 @@
+<view class="page safe-bottom">
+  <view wx:if="{{!scenario}}" class="empty">
+    <text class="empty-title">分享内容不存在</text>
+    <text class="empty-copy">返回清单页重新生成。</text>
+    <button class="primary-btn" bindtap="onBack">返回</button>
+  </view>
+
+  <block wx:else>
+    <view class="share-card">
+      <text class="card-kicker">清单小帮手</text>
+      <text class="card-title">{{scenario.name}}</text>
+      <text class="card-summary">{{scenario.summary}}</text>
+
+      <view class="score-row">
+        <view>
+          <text class="score-number">{{doneCount}}</text>
+          <text class="score-label">已完成</text>
+        </view>
+        <view>
+          <text class="score-number">{{remainingCount}}</text>
+          <text class="score-label">待确认</text>
+        </view>
+        <view>
+          <text class="score-number">{{percent}}%</text>
+          <text class="score-label">进度</text>
+        </view>
+      </view>
+
+      <view class="pending">
+        <text class="pending-title">{{pendingItems.length ? '未完成重点项' : '全部准备完成'}}</text>
+        <view wx:if="{{pendingItems.length}}" class="pending-list">
+          <text wx:for="{{pendingItems}}" wx:key="id" class="pending-item">{{index + 1}}. {{item.name}}</text>
+        </view>
+        <text wx:else class="done-copy">可以放心出发或开始办理了。</text>
+      </view>
+    </view>
+
+    <view class="actions">
+      <button class="secondary-btn" bindtap="onCopyText">复制摘要</button>
+      <button class="primary-btn" bindtap="onSaveImage">保存图片</button>
+    </view>
+    <button class="share-btn" open-type="share">转发给朋友</button>
+
+    <canvas class="share-canvas" canvas-id="shareCanvas" style="width: 750px; height: 1100px;"></canvas>
+  </block>
+</view>

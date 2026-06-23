@@ -1,0 +1,40 @@
+<view class="page mine-page">
+  <view class="page-title">我的</view>
+
+  <view class="profile-card card-surface">
+    <view class="profile-copy">
+      <text class="eyebrow">本地清单管理</text>
+      <text class="profile-title">我的清单</text>
+      <text class="profile-desc">最近使用、收藏、我的清单和已编辑记录都只保存在本机微信缓存里。</text>
+    </view>
+    <view class="stat-box">
+      <text class="stat-number">{{customScenarios.length}}</text>
+      <text class="stat-label">我的清单</text>
+    </view>
+  </view>
+
+  <view wx:if="{{!customScenarios.length}}" class="empty-card card-surface">
+    <text class="empty-title">还没有保存的清单</text>
+    <text class="empty-copy">从首页新建一张清单吧。</text>
+    <button class="empty-action" bindtap="onCreateScenario">去新建</button>
+  </view>
+
+  <view class="menu-card card-surface">
+    <view wx:for="{{menuItems}}" wx:key="key" class="menu-row" data-key="{{item.key}}" bindtap="onMenuTap">
+      <view class="menu-icon {{item.key}}"><view></view></view>
+      <text class="menu-title">{{item.title}}</text>
+      <text class="menu-count">{{item.count}}</text>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+
+  <view class="note-card card-surface">
+    <view class="note-icon">i</view>
+    <view class="note-copy-wrap">
+      <text class="note-title">本地数据说明</text>
+      <text class="note-copy">数据只保存在本机，更换设备或清理缓存后可能丢失。</text>
+    </view>
+  </view>
+
+  <button class="clear-data-btn card-surface" bindtap="onClearAllData">清理本地数据</button>
+</view>

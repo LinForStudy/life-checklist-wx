@@ -1,0 +1,109 @@
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  display: flex;
+  height: 128rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1rpx solid #E8E1D6;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -10rpx 30rpx rgba(54, 43, 28, 0.05);
+}
+
+.tab-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  color: #606660;
+}
+
+.tab-text {
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.tab-item.active {
+  color: #14785F;
+}
+
+.tab-icon {
+  position: relative;
+  width: 48rpx;
+  height: 48rpx;
+  color: currentColor;
+}
+
+.home .line-a {
+  position: absolute;
+  left: 7rpx;
+  top: 18rpx;
+  width: 34rpx;
+  height: 24rpx;
+  border: 5rpx solid currentColor;
+  border-top: 0;
+  border-radius: 4rpx;
+}
+
+.home .line-b {
+  position: absolute;
+  left: 11rpx;
+  top: 4rpx;
+  width: 27rpx;
+  height: 27rpx;
+  border-left: 5rpx solid currentColor;
+  border-top: 5rpx solid currentColor;
+  transform: rotate(45deg);
+  border-radius: 4rpx;
+}
+
+.stack .line-a,
+.stack .line-b,
+.stack .line-c {
+  position: absolute;
+  left: 7rpx;
+  width: 34rpx;
+  height: 12rpx;
+  border: 5rpx solid currentColor;
+  border-radius: 6rpx;
+  transform: rotate(28deg) skewX(-18deg);
+}
+
+.stack .line-a { top: 3rpx; }
+.stack .line-b { top: 17rpx; }
+.stack .line-c { top: 31rpx; }
+
+.user .line-a {
+  position: absolute;
+  left: 15rpx;
+  top: 4rpx;
+  width: 18rpx;
+  height: 18rpx;
+  border: 5rpx solid currentColor;
+  border-radius: 50%;
+}
+
+.user .line-b {
+  position: absolute;
+  left: 8rpx;
+  bottom: 3rpx;
+  width: 32rpx;
+  height: 22rpx;
+  border: 5rpx solid currentColor;
+  border-radius: 24rpx 24rpx 8rpx 8rpx;
+  border-bottom: 0;
+}
+
+.tab-item-width-fix,
+.tab-item {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.tabbar {
+  background: #FFFFFF;
+}

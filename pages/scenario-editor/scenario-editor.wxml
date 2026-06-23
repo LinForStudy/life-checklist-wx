@@ -1,0 +1,75 @@
+<view class="page editor-page">
+<view class="base-card card-surface">
+    <view class="base-card-head">
+      <text class="eyebrow">我的清单</text>
+      <button class="card-more" bindtap="onMore"></button>
+    </view>
+    <view class="name-line">
+      <input class="title-input" value="{{form.name}}" placeholder="清单名称" bindinput="onNameInput" />
+      <text class="edit-icon">✎</text>
+    </view>
+    <textarea class="summary-input" value="{{form.summary}}" placeholder="远行或长途旅行" auto-height bindinput="onSummaryInput" />
+    <picker mode="selector" range="{{categoryNames}}" value="{{selectedCategoryIndex}}" bindchange="onPickCategory">
+      <view class="picker-row">
+        <text>分类</text>
+        <view class="picker-side">
+          <text class="picker-value">{{categoryNames[selectedCategoryIndex]}}</text>
+          <text class="chevron">›</text>
+        </view>
+      </view>
+    </picker>
+  </view>
+
+  <view wx:if="{{!form.groups.length}}" class="empty-card card-surface">
+    <text class="empty-title">还没有分组</text>
+    <text class="empty-copy">先添加一个分组，再添加事项。</text>
+    <button class="empty-action" bindtap="onAddGroup">＋ 添加分组</button>
+  </view>
+
+  <view wx:for="{{form.groups}}" wx:for-index="groupIndex" wx:key="id" class="group-card card-surface">
+    <view class="group-head">
+      <text class="group-title">{{item.title}}</text>
+      <button class="group-more" data-index="{{groupIndex}}" bindtap="onToggleGroupMenu"></button>
+      <view wx:if="{{activeGroupMenuIndex === groupIndex}}" class="group-menu">
+        <view class="menu-arrow"></view>
+        <button class="menu-action" data-index="{{groupIndex}}" bindtap="onRenameGroup">
+          <text class="menu-icon">✎</text>
+          <text>重命名分组</text>
+        </button>
+        <button class="menu-action danger" data-index="{{groupIndex}}" bindtap="onRequestDeleteGroup">
+          <text class="menu-icon">⌫</text>
+          <text>删除分组</text>
+        </button>
+      </view>
+    </view>
+
+    <view class="item-row" wx:for="{{item.items}}" wx:for-item="ci" wx:for-index="itemIndex" wx:key="id" data-group="{{groupIndex}}" data-index="{{itemIndex}}" bindlongpress="onItemLongPress">
+      <view class="circle"></view>
+      <input class="item-input" value="{{ci.name}}" placeholder="事项名称" data-group="{{groupIndex}}" data-index="{{itemIndex}}" bindinput="onItemNameInput" />
+      <text class="drag-icon">☰</text>
+    </view>
+
+    <button class="add-item" data-group="{{groupIndex}}" bindtap="onAddItem">＋ 添加事项</button>
+  </view>
+
+  <button class="add-group-btn" bindtap="onAddGroup">＋ 添加分组</button>
+
+  <view wx:if="{{activeGroupMenuIndex >= 0}}" class="menu-mask" bindtap="onCloseGroupMenu"></view>
+
+  <view wx:if="{{deleteConfirmVisible}}" class="confirm-mask">
+    <view class="confirm-sheet">
+      <view class="warning-icon">!</view>
+      <text class="confirm-title">删除分组</text>
+      <text class="confirm-copy">删除后，分组内的所有事项将被一并删除，无法恢复。确定删除“{{deleteGroupName}}”分组吗？</text>
+      <view class="confirm-actions">
+        <button class="confirm-cancel" bindtap="onCancelDeleteGroup">取消</button>
+        <button class="confirm-delete" bindtap="onConfirmDeleteGroup">确定删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-actions">
+    <button class="secondary-btn" bindtap="onCancel">取消</button>
+    <button class="primary-btn" bindtap="onSave">保存</button>
+  </view>
+</view>

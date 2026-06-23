@@ -1,0 +1,153 @@
+.share-card {
+  padding: 34rpx;
+  border: 1rpx solid #eadfcb;
+  border-radius: 8rpx;
+  background: #fffdf8;
+}
+
+.card-kicker,
+.card-summary,
+.score-label,
+.pending-item,
+.done-copy,
+.empty-copy {
+  display: block;
+  color: #756b5e;
+}
+
+.card-kicker {
+  font-size: 24rpx;
+}
+
+.card-title {
+  display: block;
+  margin-top: 12rpx;
+  color: #22312e;
+  font-size: 48rpx;
+  font-weight: 800;
+}
+
+.card-summary {
+  margin-top: 12rpx;
+  font-size: 27rpx;
+  line-height: 1.55;
+}
+
+.score-row {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 28rpx;
+  padding: 22rpx;
+  border-radius: 8rpx;
+  background: #eef5ef;
+}
+
+.score-number {
+  display: block;
+  color: #2d6b58;
+  font-size: 42rpx;
+  font-weight: 800;
+}
+
+.score-label {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+}
+
+.pending {
+  margin-top: 30rpx;
+}
+
+.pending-title {
+  display: block;
+  color: #22312e;
+  font-size: 31rpx;
+  font-weight: 800;
+}
+
+.pending-list {
+  margin-top: 14rpx;
+}
+
+.pending-item {
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #f0e5d4;
+  font-size: 27rpx;
+  line-height: 1.4;
+}
+
+.done-copy {
+  margin-top: 16rpx;
+  font-size: 27rpx;
+}
+
+.actions {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 26rpx;
+}
+
+.primary-btn,
+.secondary-btn,
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 84rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.primary-btn,
+.share-btn {
+  color: #fffaf0;
+  background: #2d6b58;
+}
+
+.secondary-btn {
+  color: #2d6b58;
+  border: 1rpx solid #b9c9bf;
+  background: #eef5ef;
+}
+
+.share-btn {
+  width: 100%;
+  margin-top: 18rpx;
+}
+
+.primary-btn:active,
+.secondary-btn:active,
+.share-btn:active {
+  transform: scale(0.98);
+}
+
+.share-canvas {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+}
+
+.empty {
+  padding: 34rpx;
+  border-radius: 8rpx;
+  background: #fffdf8;
+  border: 1rpx solid #eadfcb;
+}
+
+.empty-title {
+  display: block;
+  color: #22312e;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.empty-copy {
+  margin: 12rpx 0 24rpx;
+  font-size: 26rpx;
+}
+
+.score-row > view,
+.actions button {
+  flex: 1;
+}

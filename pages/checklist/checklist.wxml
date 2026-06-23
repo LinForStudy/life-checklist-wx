@@ -1,0 +1,106 @@
+<view class="page detail-page">
+  <view wx:if="{{!scenario}}" class="empty">
+    <text class="empty-title">清单不存在</text>
+    <text class="empty-copy">返回首页重新选择一个场景。</text>
+    <button class="primary-btn" bindtap="onBackHome">返回首页</button>
+  </view>
+
+  <block wx:else>
+    <view class="topbar">
+      <view class="top-copy">
+        <text class="eyebrow">{{isCustomScenario ? '我的清单' : '生活清单'}}</text>
+        <text class="title">{{scenario.name}}</text>
+        <text class="subtitle">{{scenario.summary}}</text>
+      </view>
+      <view class="topbar-actions">
+        <view class="pill-btn {{favorite ? 'is-on' : ''}}" bindtap="onToggleFavorite">{{favorite ? '已收藏' : '收藏'}}</view>
+        <view wx:if="{{isCustomScenario}}" class="pill-btn" bindtap="onToggleEdit">编辑</view>
+      </view>
+    </view>
+
+    <view class="progress-panel">
+      <view>
+        <text class="progress-title">{{doneCount}} / {{totalCount}}</text>
+        <text class="progress-label">已完成事项</text>
+      </view>
+      <view class="progress-right">
+        <text class="progress-subtitle">{{remainingCount ? remainingCount + ' 项待确认' : '全部准备好了'}}</text>
+        <view class="progress-track">
+          <view class="progress-bar" style="width: {{percent}}%;"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="quick-actions" wx:if="{{!managingItems}}">
+      <button wx:if="{{!isCustomScenario}}" class="secondary-btn" bindtap="onOpenManageItems">管理清单项</button>
+      <button wx:if="{{isCustomScenario}}" class="secondary-btn" bindtap="onToggleEdit">编辑清单</button>
+      <button wx:if="{{isCustomScenario}}" class="secondary-btn" bindtap="onResetScenario">重置进度</button>
+      <button class="primary-btn" bindtap="onOpenShare">分享</button>
+    </view>
+
+    <view class="manage-panel" wx:if="{{managingItems}}">
+      <view class="manage-head">
+        <text class="manage-title">管理清单项</text>
+        <text class="manage-copy">默认项取消勾选后会隐藏；自己添加的事项可以改名或删除。</text>
+        <view class="manage-head-actions">
+          <button class="secondary-btn manage-action" bindtap="onCancelManageItems">取消</button>
+          <button class="primary-btn manage-action" bindtap="onSaveManageItems">保存</button>
+        </view>
+      </view>
+
+      <view class="manage-add">
+        <view class="input-row">
+          <input value="{{manageNewItemName}}" placeholder="添加一个自己的事项" bindinput="onManageNewItemInput" confirm-type="done" />
+          <button class="add-btn" bindtap="onAddManagedCustomItem">添加</button>
+        </view>
+        <picker mode="selector" range="{{categoryTitles}}" value="{{manageSelectedCategoryIndex}}" bindchange="onPickManageCategory">
+          <view class="picker-row">
+            <text>添加到</text>
+            <text class="picker-value">{{categoryTitles[manageSelectedCategoryIndex]}}</text>
+          </view>
+        </picker>
+      </view>
+
+      <view wx:for="{{manageGroups}}" wx:for-index="groupIndex" wx:key="id" class="manage-group">
+        <view class="group-head">
+          <text class="group-title">{{item.title}}</text>
+          <text class="group-count">默认 {{item.defaultItems.length}} · 自定义 {{item.customItems.length}}</text>
+        </view>
+        <view class="item-list">
+          <view wx:for="{{item.defaultItems}}" wx:for-item="mi" wx:key="id" class="manage-row" data-id="{{mi.id}}" bindtap="onToggleManagedDefault">
+            <text class="check-box {{mi.selected ? 'is-selected' : ''}}">{{mi.selected ? '✓' : ''}}</text>
+            <text class="check-name">{{mi.name}}</text>
+            <text class="row-tag">默认</text>
+          </view>
+          <view wx:for="{{item.customItems}}" wx:for-item="ci" wx:key="id" class="manage-row custom-row">
+            <text class="check-box is-custom">+</text>
+            <text class="check-name">{{ci.name}}</text>
+            <view class="text-action" data-group="{{groupIndex}}" data-id="{{ci.id}}" data-name="{{ci.name}}" bindtap="onManagedCustomAction">编辑</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="actions manage-bottom-actions">
+        <button class="secondary-btn" bindtap="onRestoreManagedDefaults">显示全部默认项</button>
+        <button class="primary-btn" bindtap="onSaveManageItems">保存</button>
+      </view>
+    </view>
+
+    <block wx:if="{{!managingItems}}">
+      <view class="group" wx:for="{{groups}}" wx:key="id">
+        <view class="group-head">
+          <text class="group-title">{{item.title}}</text>
+          <text class="group-count">{{item.done}}/{{item.items.length}}</text>
+        </view>
+        <view class="item-list">
+          <view wx:for="{{item.items}}" wx:for-item="ci" wx:key="id" class="check-row {{ci.checked ? 'is-checked' : ''}}">
+            <button class="check-main" data-id="{{ci.id}}" bindtap="onToggleItem">
+              <text class="check-box">{{ci.checked ? '✓' : ''}}</text>
+              <text class="check-name">{{ci.name}}</text>
+            </button>
+          </view>
+        </view>
+      </view>
+    </block>
+  </block>
+</view>

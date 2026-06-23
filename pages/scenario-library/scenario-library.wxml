@@ -1,0 +1,31 @@
+<view class="page library-page">
+  <view class="page-title">场景库</view>
+
+  <view class="search-bar">
+    <view class="search-draw"></view>
+    <input value="{{keyword}}" placeholder="搜索场景" confirm-type="search" bindinput="onSearchInput" />
+    <button wx:if="{{keyword}}" class="clear-btn" bindtap="onClearSearch">清空</button>
+  </view>
+
+  <view class="tabs">
+    <button wx:for="{{tabs}}" wx:key="id" class="tab {{activeTab === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="onTabTap">{{item.name}}</button>
+  </view>
+
+  <view wx:if="{{!filteredScenarios.length}}" class="empty-card card-surface">
+    <text class="empty-title">没有找到相关场景</text>
+    <text class="empty-copy">换个关键词试试，或创建自定义清单。</text>
+    <button class="empty-action" bindtap="onCreateCustom">自定义清单</button>
+  </view>
+
+  <view wx:else class="scenario-list">
+    <view wx:for="{{filteredScenarios}}" wx:key="id" class="scenario-row card-surface" data-id="{{item.id}}" bindtap="onUseTemplate">
+      <view class="scene-icon {{item.iconClass}}"><view class="icon-detail"></view></view>
+      <view class="scenario-main">
+        <text class="scenario-name">{{item.name}}</text>
+        <text class="scenario-summary">{{item.summary}}</text>
+      </view>
+      <text class="scenario-count">{{item.total}}项</text>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+</view>

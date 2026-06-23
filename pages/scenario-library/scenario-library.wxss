@@ -1,0 +1,473 @@
+.library-page {
+  padding-top: 88rpx;
+}
+
+.page-title {
+  color: #073E34;
+  font-size: 52rpx;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  min-height: 90rpx;
+  margin-top: 38rpx;
+  padding: 0 28rpx;
+  border: 1rpx solid #E8E1D6;
+  border-radius: 30rpx;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.search-draw {
+  position: relative;
+  flex: none;
+  width: 42rpx;
+  height: 42rpx;
+  box-sizing: border-box;
+  border: 5rpx solid #7A807C;
+  border-radius: 50%;
+}
+
+.search-draw::after {
+  content: "";
+  position: absolute;
+  right: -10rpx;
+  bottom: -8rpx;
+  width: 18rpx;
+  height: 5rpx;
+  border-radius: 999rpx;
+  background: #7A807C;
+  transform: rotate(45deg);
+}
+
+.search-bar input {
+  flex: 1;
+  height: 90rpx;
+  font-size: 30rpx;
+}
+
+.clear-btn {
+  color: #14785F;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.tabs {
+  margin-top: 30rpx;
+  white-space: nowrap;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 126rpx;
+  height: 70rpx;
+  margin-right: 26rpx;
+  border-radius: 24rpx;
+  color: #303834;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.tab.active {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #14785F, #12906D);
+  box-shadow: 0 12rpx 26rpx rgba(20, 120, 95, 0.2);
+}
+
+.scenario-list {
+  margin-top: 30rpx;
+}
+
+.scenario-row {
+  display: flex;
+  align-items: center;
+  gap: 26rpx;
+  min-height: 130rpx;
+  box-sizing: border-box;
+  margin-top: 14rpx;
+  padding: 22rpx 28rpx;
+  text-align: left;
+}
+
+.scene-icon {
+  position: relative;
+  flex: none;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 18rpx;
+  background: linear-gradient(135deg, #31A66F, #8BCFA4);
+  box-shadow: inset 0 -7rpx 0 rgba(0, 0, 0, 0.08);
+}
+
+.scene-icon::before,
+.scene-icon::after,
+.icon-detail {
+  content: "";
+  position: absolute;
+  display: block;
+}
+
+.bag::before,
+.luggage::before {
+  left: 22rpx;
+  top: -10rpx;
+  width: 26rpx;
+  height: 18rpx;
+  border: 6rpx solid #1C765B;
+  border-bottom: 0;
+  border-radius: 12rpx 12rpx 0 0;
+}
+
+.bag::after {
+  left: 24rpx;
+  top: 36rpx;
+  width: 24rpx;
+  height: 7rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.luggage {
+  background: linear-gradient(135deg, #2A936D, #64C389);
+}
+
+.luggage .icon-detail {
+  left: 18rpx;
+  top: 20rpx;
+  width: 7rpx;
+  height: 34rpx;
+  border-radius: 999rpx;
+  background: rgba(13, 83, 62, 0.4);
+  box-shadow: 14rpx 0 rgba(13, 83, 62, 0.32), 28rpx 0 rgba(13, 83, 62, 0.28);
+}
+
+.idcard {
+  background: linear-gradient(135deg, #4A93D1, #83BFF0);
+}
+
+.idcard::before {
+  left: 15rpx;
+  top: 20rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+.idcard::after {
+  left: 38rpx;
+  top: 20rpx;
+  width: 20rpx;
+  height: 6rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  box-shadow: 0 16rpx 0 #FFFFFF;
+}
+
+.basket {
+  background: linear-gradient(135deg, #4B9BD8, #8EC7EE);
+}
+
+.basket::before {
+  left: 18rpx;
+  top: -6rpx;
+  width: 34rpx;
+  height: 24rpx;
+  border: 6rpx solid #387DBC;
+  border-bottom: 0;
+  border-radius: 20rpx 20rpx 0 0;
+}
+
+.basket::after {
+  left: 20rpx;
+  top: 34rpx;
+  width: 30rpx;
+  height: 10rpx;
+  border-radius: 999rpx;
+  background: rgba(255,255,255,.55);
+}
+
+.house {
+  background: linear-gradient(135deg, #FF9A2E, #FFD36E);
+}
+
+.house::before {
+  left: 17rpx;
+  top: -2rpx;
+  width: 36rpx;
+  height: 36rpx;
+  border-left: 10rpx solid #F07E24;
+  border-top: 10rpx solid #F07E24;
+  transform: rotate(45deg);
+  border-radius: 4rpx;
+}
+
+.house::after {
+  left: 25rpx;
+  bottom: 10rpx;
+  width: 18rpx;
+  height: 22rpx;
+  border-radius: 6rpx 6rpx 0 0;
+  background: rgba(255,255,255,.5);
+}
+
+.truck {
+  background: linear-gradient(135deg, #62C6D5, #B3E8EA);
+}
+
+.truck::before {
+  left: 10rpx;
+  top: 24rpx;
+  width: 42rpx;
+  height: 24rpx;
+  border-radius: 8rpx;
+  background: #4CB2C5;
+}
+
+.truck::after {
+  left: 16rpx;
+  bottom: 10rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #53666A;
+  box-shadow: 34rpx 0 #53666A;
+}
+
+.medical {
+  background: linear-gradient(135deg, #BDEEE4, #E6F8F1);
+}
+
+.medical::before {
+  left: 31rpx;
+  top: 17rpx;
+  width: 10rpx;
+  height: 38rpx;
+  border-radius: 4rpx;
+  background: #14785F;
+}
+
+.medical::after {
+  left: 17rpx;
+  top: 31rpx;
+  width: 38rpx;
+  height: 10rpx;
+  border-radius: 4rpx;
+  background: #14785F;
+}
+
+.paper {
+  background: linear-gradient(135deg, #67C8D6, #9DDEE7);
+}
+
+.paper::before {
+  left: 18rpx;
+  top: 18rpx;
+  width: 36rpx;
+  height: 7rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  box-shadow: 0 15rpx 0 #FFFFFF, 0 30rpx 0 #FFFFFF;
+}
+
+.scenario-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.scenario-name,
+.empty-title {
+  display: block;
+  color: #102D27;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.scenario-summary,
+.scenario-count,
+.empty-copy {
+  display: block;
+  color: #6F746F;
+}
+
+.scenario-summary {
+  margin-top: 12rpx;
+  overflow: hidden;
+  font-size: 27rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scenario-count {
+  flex: none;
+  min-width: 74rpx;
+  text-align: right;
+  font-size: 28rpx;
+}
+
+.chevron {
+  flex: none;
+  color: #A8AAA6;
+  font-size: 50rpx;
+}
+
+.empty-card {
+  margin-top: 32rpx;
+  padding: 36rpx;
+}
+
+.empty-copy {
+  margin-top: 12rpx;
+  font-size: 27rpx;
+  line-height: 1.55;
+}
+
+.empty-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 68rpx;
+  margin-top: 22rpx;
+  padding: 0 28rpx;
+  border-radius: 18rpx;
+  color: #14785F;
+  font-size: 27rpx;
+  font-weight: 900;
+  background: #EAF5F0;
+}
+
+button:active {
+  transform: scale(0.985);
+}
+
+.scenario-list,
+.scenario-row {
+  width: 100%;
+}
+
+.scenario-row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.tab {
+  box-sizing: border-box;
+}
+
+
+
+/* Compact the top filter area so the list gets more first-screen space. */
+.library-page {
+  padding-top: 70rpx;
+}
+
+.library-page .page-title {
+  font-size: 48rpx;
+}
+
+.library-page .search-bar {
+  min-height: 78rpx;
+  margin-top: 26rpx;
+  border-radius: 26rpx;
+}
+
+.library-page .search-bar input {
+  height: 78rpx;
+  font-size: 28rpx;
+}
+
+.library-page .tabs {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 20rpx;
+  white-space: normal;
+}
+
+.library-page .tab {
+  flex: 1;
+  min-width: 0;
+  height: 60rpx;
+  margin-right: 0;
+  border-radius: 18rpx;
+  font-size: 27rpx;
+}
+
+.library-page .scenario-list {
+  margin-top: 22rpx;
+}
+
+.library-page .scenario-row {
+  min-height: 118rpx;
+  margin-top: 12rpx;
+  padding: 18rpx 24rpx;
+}
+
+
+/* Single-line category tabs matching the visual reference. */
+.library-page .tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 24rpx;
+  white-space: nowrap;
+}
+
+.library-page .tab {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 68rpx;
+  margin-right: 0;
+  padding: 0;
+  border-radius: 24rpx;
+  color: #303834;
+  font-size: 29rpx;
+  font-weight: 800;
+  background: transparent;
+  box-shadow: none;
+}
+
+.library-page .tab.active {
+  flex: 1.45 1 0;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #14785F, #12906D);
+  box-shadow: 0 12rpx 26rpx rgba(20, 120, 95, 0.2);
+}
+
+
+/* Library search clear action stays on the far right. */
+.library-page .search-bar {
+  box-sizing: border-box;
+  width: 100%;
+  gap: 16rpx;
+}
+
+.library-page .search-bar input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.library-page .clear-btn {
+  flex: 0 0 86rpx;
+  width: 86rpx;
+  min-width: 86rpx;
+  height: 64rpx;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  text-align: right;
+  color: #14785F;
+  font-size: 25rpx;
+  font-weight: 900;
+  background: transparent;
+}

@@ -1,0 +1,46 @@
+page {
+  min-height: 100vh;
+  color: #17332D;
+  background: #F7F3EA;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+}
+
+button::after {
+  border: 0;
+}
+
+input,
+textarea {
+  color: #17332D;
+  font-family: inherit;
+}
+
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 44rpx 44rpx 190rpx;
+}
+
+.safe-bottom {
+  padding-bottom: 190rpx;
+}
+
+.card-surface {
+  border: 1rpx solid rgba(232, 225, 214, 0.85);
+  border-radius: 32rpx;
+  background: #FFFFFF;
+  box-shadow: 0 18rpx 44rpx rgba(54, 43, 28, 0.055);
+}
+
+button,
+.button-box-fix {
+  box-sizing: border-box;
+}

@@ -1,0 +1,26 @@
+﻿# Local editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies and build output
+node_modules/
+miniprogram_npm/
+dist/
+build/
+coverage/
+
+# WeChat DevTools local settings
+project.private.config.json
+
+# Logs and temp files
+*.log
+*.tmp
+*.temp
+
+# Accidental local/system paths
+%SystemDrive%/
+
+# Temporary Git metadata used by this workspace
+.git-tmp/

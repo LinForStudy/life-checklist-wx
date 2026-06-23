@@ -1,0 +1,296 @@
+.mine-page {
+  padding-top: 88rpx;
+}
+
+.page-title {
+  color: #073E34;
+  font-size: 54rpx;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 30rpx;
+  min-height: 292rpx;
+  margin-top: 36rpx;
+  padding: 38rpx;
+}
+
+.profile-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: block;
+  color: #14785F;
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
+.profile-title {
+  display: block;
+  margin-top: 28rpx;
+  color: #073E34;
+  font-size: 50rpx;
+  font-weight: 900;
+}
+
+.profile-desc {
+  display: block;
+  margin-top: 24rpx;
+  color: #555D59;
+  font-size: 29rpx;
+  line-height: 1.7;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 170rpx;
+  height: 170rpx;
+  border-radius: 30rpx;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #14785F, #0F5F4B);
+  box-shadow: 0 16rpx 32rpx rgba(20, 120, 95, 0.22);
+}
+
+.stat-number {
+  font-size: 60rpx;
+  font-weight: 900;
+}
+
+.stat-label {
+  margin-top: 14rpx;
+  font-size: 25rpx;
+  font-weight: 800;
+}
+
+.menu-card,
+.note-card,
+.empty-card,
+.clear-data-btn {
+  margin-top: 30rpx;
+}
+
+.menu-card {
+  overflow: hidden;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  min-height: 120rpx;
+  box-sizing: border-box;
+  padding: 0 34rpx;
+  border-bottom: 1rpx solid #EFE8DD;
+  text-align: left;
+}
+
+.menu-row:last-child {
+  border-bottom: 0;
+}
+
+.menu-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 15rpx;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #14785F, #0F8A6B);
+}
+
+.menu-icon::before,
+.menu-icon::after,
+.menu-icon view {
+  content: "";
+  position: absolute;
+  display: block;
+}
+
+.menu-icon.mine::before {
+  left: 16rpx;
+  top: 14rpx;
+  width: 26rpx;
+  height: 30rpx;
+  border: 4rpx solid #FFFFFF;
+  border-radius: 4rpx;
+}
+
+.menu-icon.mine::after {
+  left: 22rpx;
+  top: 23rpx;
+  width: 14rpx;
+  height: 4rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 0 #FFFFFF;
+}
+
+.menu-icon.favorite::before {
+  left: 15rpx;
+  top: 13rpx;
+  width: 28rpx;
+  height: 28rpx;
+  border-left: 5rpx solid #FFFFFF;
+  border-bottom: 5rpx solid #FFFFFF;
+  transform: rotate(-45deg);
+}
+
+.menu-icon.template::before {
+  left: 13rpx;
+  top: 14rpx;
+  width: 12rpx;
+  height: 30rpx;
+  border: 4rpx solid #FFFFFF;
+  border-radius: 3rpx;
+  box-shadow: 18rpx 0 0 -1rpx transparent;
+}
+
+.menu-icon.template::after {
+  right: 13rpx;
+  top: 14rpx;
+  width: 12rpx;
+  height: 30rpx;
+  border: 4rpx solid #FFFFFF;
+  border-radius: 3rpx;
+}
+
+.menu-icon.edited::before {
+  left: 15rpx;
+  top: 15rpx;
+  width: 28rpx;
+  height: 28rpx;
+  border: 4rpx solid #FFFFFF;
+  border-radius: 4rpx;
+}
+
+.menu-icon.edited::after {
+  left: 22rpx;
+  top: 24rpx;
+  width: 15rpx;
+  height: 4rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  box-shadow: 0 9rpx 0 #FFFFFF;
+}
+
+.menu-title {
+  flex: 1;
+  min-width: 0;
+  color: #121B18;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.menu-count {
+  flex: none;
+  color: #555D59;
+  font-size: 29rpx;
+}
+
+.chevron {
+  flex: none;
+  color: #A8AAA6;
+  font-size: 50rpx;
+}
+
+.note-card {
+  display: flex;
+  gap: 24rpx;
+  padding: 34rpx;
+}
+
+.note-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 900;
+  background: #14785F;
+}
+
+.note-copy-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.note-title,
+.empty-title {
+  display: block;
+  color: #121B18;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.note-copy,
+.empty-copy {
+  display: block;
+  margin-top: 14rpx;
+  color: #555D59;
+  font-size: 28rpx;
+  line-height: 1.65;
+}
+
+.clear-data-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 86rpx;
+  color: #14785F;
+  font-size: 31rpx;
+  font-weight: 900;
+}
+
+.empty-card {
+  padding: 32rpx;
+}
+
+.empty-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 66rpx;
+  margin-top: 20rpx;
+  padding: 0 26rpx;
+  border-radius: 18rpx;
+  color: #14785F;
+  font-size: 27rpx;
+  font-weight: 900;
+  background: #EAF5F0;
+}
+
+button:active {
+  transform: scale(0.985);
+}
+
+.profile-card,
+.menu-card,
+.note-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.menu-row {
+  width: 100%;
+}
+
+.menu-title {
+  white-space: nowrap;
+}
+
