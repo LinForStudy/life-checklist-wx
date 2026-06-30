@@ -13,6 +13,44 @@ function scenario(id, categoryId, name, summary, groups) {
   return { id, categoryId, name, summary, groups };
 }
 
+const categoryIconMap = {
+  travel: 'travel-bag',
+  home: 'house',
+  health: 'medical-kit',
+  study: 'exam-paper'
+};
+
+const scenarioIconMap = {
+  'short-trip': 'travel-bag',
+  'long-trip': 'suitcase',
+  'abroad-trip': 'passport',
+  camping: 'tent',
+  'road-trip': 'car',
+  'business-trip': 'briefcase',
+  'kid-outing': 'travel-bag',
+  'pet-outing': 'pet',
+  moving: 'moving-box',
+  'renovation-prep': 'house',
+  'deep-clean': 'broom',
+  'new-year-shopping': 'shopping-bag',
+  'family-party': 'party',
+  declutter: 'storage-box',
+  'maternity-bag': 'baby-bag',
+  'baby-hospital': 'medical-kit',
+  'adult-hospital': 'hospital',
+  'elder-hospital': 'hospital',
+  'physical-exam': 'medical-kit',
+  'medicine-box': 'medicine-box',
+  'school-start': 'school-bag',
+  exam: 'exam-paper',
+  onboarding: 'briefcase',
+  documents: 'id-card'
+};
+
+function getScenarioIcon(raw) {
+  return raw.icon || scenarioIconMap[raw.id] || categoryIconMap[raw.categoryId] || 'travel-bag';
+}
+
 const scenarios = [
   scenario('short-trip', 'travel', '短途旅行', '周末或 1-3 天短途出门，不漏随身物品。', [
     group('证件资料', ['身份证', '驾驶证', '车票或订单截图', '酒店预订信息', '少量现金']),
@@ -220,8 +258,11 @@ function normalizeTemplateItem(raw, rawId) {
 }
 
 function cloneScenario(raw) {
+  const icon = getScenarioIcon(raw);
   return {
     ...raw,
+    icon,
+    iconPath: '/assets/icons/scenario/' + icon + '.svg',
     customScenario: Boolean(raw.customScenario),
     groups: raw.groups.map((itemGroup, groupIndex) => ({
       id: itemGroup.id || raw.id + '-group-' + groupIndex,
@@ -242,11 +283,12 @@ function getScenarioById(id) {
 
 function getAllScenarios() {
   const storage = require('../utils/storage');
-  return getScenarios().concat(storage.getCustomScenarios());
+  return getScenarios().concat(storage.getCustomScenarios().map(cloneScenario));
 }
 
 function getAnyScenarioById(id) {
-  return getScenarioById(id) || require('../utils/storage').getCustomScenarioById(id);
+  const customScenario = require('../utils/storage').getCustomScenarioById(id);
+  return getScenarioById(id) || (customScenario ? cloneScenario(customScenario) : null);
 }
 
 function getCategoryMap() {
@@ -258,9 +300,11 @@ function getCategoryMap() {
 
 module.exports = {
   categories,
+  categoryIconMap,
   getAllScenarios,
   getAnyScenarioById,
   getCategoryMap,
   getScenarioById,
-  getScenarios
+  getScenarios,
+  scenarioIconMap
 };

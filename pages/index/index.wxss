@@ -458,6 +458,18 @@
   width: 18rpx;
 }
 
+.scene-icon {
+  flex: none;
+  width: 72rpx;
+  height: 72rpx;
+  flex-shrink: 0;
+}
+
+.scene-icon.mini {
+  width: 56rpx;
+  height: 56rpx;
+}
+
 .continue-btn {
   flex: none;
   min-width: 104rpx;
@@ -554,6 +566,11 @@ button:active {
 
 .common-section .item-icon.mini {
   width: 48rpx;
+  height: 52rpx;
+}
+
+.common-section .scene-icon.mini {
+  width: 52rpx;
   height: 52rpx;
 }
 

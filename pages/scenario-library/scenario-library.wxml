@@ -19,7 +19,7 @@
 
   <view wx:else class="scenario-list">
     <view wx:for="{{filteredScenarios}}" wx:key="id" class="scenario-row card-surface" data-id="{{item.id}}" bindtap="onUseTemplate">
-      <view class="scene-icon {{item.iconClass}}"><view class="icon-detail"></view></view>
+      <image class="scene-icon" src="{{item.iconPath}}" mode="aspectFit" />
       <view class="scenario-main">
         <text class="scenario-name">{{item.name}}</text>
         <text class="scenario-summary">{{item.summary}}</text>
