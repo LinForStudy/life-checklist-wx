@@ -1,4 +1,4 @@
-# 清单小帮手 (Life Checklist WeChat Mini App)
+# 青柚清单 (Life Checklist WeChat Mini App)
 
 一个本地生活清单工具，帮助用户在出门、搬家、住院、开学、考试、装修等场景前，把要带、要办、要确认的事情整理成一张可执行清单。
 

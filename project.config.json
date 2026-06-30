@@ -1,5 +1,5 @@
 {
-  "description": "清单小帮手 - 单机生活清单微信小程序",
+  "description": "青柚清单 - 单机生活清单微信小程序",
   "packOptions": {
     "ignore": [],
     "include": []
@@ -33,7 +33,7 @@
   "compileType": "miniprogram",
   "libVersion": "latest",
   "appid": "wx7131ce2c1d1950a3",
-  "projectname": "life-checklist-wx",
+  "projectname": "qingyou-checklist-wx",
   "condition": {},
   "simulatorPluginLibVersion": {},
   "editorSetting": {}
