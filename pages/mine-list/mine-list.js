@@ -1,5 +1,6 @@
+const { shareAppMessage, shareTimeline } = require('../../utils/share');
 const { getAllScenarios, getCategoryMap } = require('../../data/scenarios');
-const { getEditedScenarioIds, getMeta } = require('../../utils/storage');
+const { deleteCustomScenario, getEditedScenarioIds, getMeta } = require('../../utils/storage');
 
 const TYPE_CONFIG = {
   mine: {
@@ -45,6 +46,14 @@ function enrichScenario(scenario, meta, categoryMap) {
 }
 
 Page({
+  onShareAppMessage() {
+    return shareAppMessage();
+  },
+
+  onShareTimeline() {
+    return shareTimeline();
+  },
+
   data: {
     type: 'mine',
     title: '我的清单',
@@ -95,6 +104,22 @@ Page({
 
   onOpenScenario(event) {
     wx.navigateTo({ url: '/pages/checklist/checklist?id=' + event.currentTarget.dataset.id });
+  },
+
+  onDeleteScenario(event) {
+    const id = event.currentTarget.dataset.id;
+    wx.showModal({
+      title: '删除清单',
+      content: '删除后会清理这个清单的进度、收藏和最近记录，无法恢复。',
+      confirmText: '删除',
+      confirmColor: '#D94A3F',
+      success: (res) => {
+        if (!res.confirm) return;
+        deleteCustomScenario(id);
+        this.refresh(this.data.type);
+        wx.showToast({ title: '已删除' });
+      }
+    });
   },
 
   onCreateScenario() {

@@ -15,7 +15,8 @@
         </view>
         <text class="row-copy">{{item.categoryName}} · {{item.done}}/{{item.total}} · {{item.total}}项</text>
       </view>
-      <text class="chevron">›</text>
+      <button wx:if="{{(type === 'mine' || type === 'template') && item.isMine}}" class="delete-btn" data-id="{{item.id}}" catchtap="onDeleteScenario">删除</button>
+      <text wx:else class="chevron">›</text>
     </view>
   </view>
 </view>

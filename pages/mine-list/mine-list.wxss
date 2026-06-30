@@ -137,6 +137,29 @@
   font-size: 48rpx;
 }
 
+.delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 92rpx;
+  width: 92rpx;
+  min-width: 92rpx;
+  max-width: 92rpx;
+  height: 62rpx;
+  margin: 0;
+  padding: 0;
+  border-radius: 18rpx;
+  color: #D94A3F;
+  font-size: 27rpx;
+  font-weight: 900;
+  line-height: 1;
+  background: #FFF0EE;
+}
+
+.delete-btn::after {
+  border: 0;
+}
+
 .empty-card {
   padding: 36rpx;
 }
