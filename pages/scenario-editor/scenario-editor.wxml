@@ -26,6 +26,13 @@
     <button class="empty-action" bindtap="onAddGroup">＋ 添加分组</button>
   </view>
 
+  <view wx:if="{{form.groups.length}}" class="editor-section-head {{isTemplateMode ? 'has-restore-action' : ''}}">
+    <view class="section-title-row">
+      <text class="section-title">清单事项</text>
+      <text class="section-count">{{draftItemCount}}项</text>
+    </view>
+    <view wx:if="{{isTemplateMode}}" class="restore-all-link" bindtap="onRestoreAllDefaults"><text class="restore-icon">↻</text><text>恢复全部默认项</text></view>
+  </view>
   <view wx:for="{{form.groups}}" wx:for-index="groupIndex" wx:key="id" class="group-card card-surface">
     <view class="group-head">
       <text class="group-title">{{item.title}}</text>
@@ -43,13 +50,30 @@
       </view>
     </view>
 
-    <view class="item-row" wx:for="{{item.items}}" wx:for-item="ci" wx:for-index="itemIndex" wx:key="id" data-group="{{groupIndex}}" data-index="{{itemIndex}}" bindlongpress="onItemLongPress">
-      <view class="circle"></view>
-      <input class="item-input" value="{{ci.name}}" placeholder="事项名称" data-group="{{groupIndex}}" data-index="{{itemIndex}}" bindinput="onItemNameInput" />
-      <text class="drag-icon">☰</text>
+    <view wx:if="{{!item.items.length}}" class="group-empty">
+      <text class="group-empty-title">暂无事项</text>
+      <view class="group-empty-actions">
+        <button class="empty-inline-action" data-group="{{groupIndex}}" bindtap="onAddItem">＋ 添加事项</button>
+      </view>
     </view>
 
-    <button class="add-item" data-group="{{groupIndex}}" bindtap="onAddItem">＋ 添加事项</button>
+    <block wx:else>
+      <block wx:if="{{isTemplateMode}}">
+        <view class="template-item-row" wx:for="{{item.items}}" wx:for-item="ci" wx:for-index="itemIndex" wx:key="id" data-group="{{groupIndex}}" data-index="{{itemIndex}}">
+          <input class="template-item-input" value="{{ci.name}}" placeholder="事项名称" data-group="{{groupIndex}}" data-index="{{itemIndex}}" bindinput="onItemNameInput" />
+          <view class="template-remove-item" data-group="{{groupIndex}}" data-index="{{itemIndex}}" catchtap="onRemoveItem"><text class="remove-mark">×</text></view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="item-row" wx:for="{{item.items}}" wx:for-item="ci" wx:for-index="itemIndex" wx:key="id" data-group="{{groupIndex}}" data-index="{{itemIndex}}" bindlongpress="onItemLongPress">
+          <view class="circle"></view>
+          <input class="item-input" value="{{ci.name}}" placeholder="事项名称" data-group="{{groupIndex}}" data-index="{{itemIndex}}" bindinput="onItemNameInput" />
+          <text class="drag-icon">☰</text>
+        </view>
+      </block>
+    </block>
+
+    <button wx:if="{{item.items.length}}" class="add-item" data-group="{{groupIndex}}" bindtap="onAddItem">＋ 添加事项</button>
   </view>
 
   <button class="add-group-btn" bindtap="onAddGroup">＋ 添加分组</button>

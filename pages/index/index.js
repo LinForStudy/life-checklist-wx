@@ -1,5 +1,6 @@
+const { shareAppMessage, shareTimeline } = require('../../utils/share');
 const { getAllScenarios, getAnyScenarioById, getCategoryMap, getScenarios } = require('../../data/scenarios');
-const { copyScenarioToCustom, getMeta } = require('../../utils/storage');
+const { getMeta } = require('../../utils/storage');
 
 const COMMON_IDS = ['short-trip', 'long-trip', 'documents', 'renovation-prep', 'moving', 'declutter'];
 
@@ -47,6 +48,14 @@ function setTabBarSelected(page, selected) {
 }
 
 Page({
+  onShareAppMessage() {
+    return shareAppMessage();
+  },
+
+  onShareTimeline() {
+    return shareTimeline();
+  },
+
   data: {
     keyword: '',
     searchResults: [],
@@ -133,7 +142,6 @@ Page({
       wx.navigateTo({ url: '/pages/checklist/checklist?id=' + scenario.id });
       return;
     }
-    const copied = copyScenarioToCustom(scenario);
-    wx.navigateTo({ url: '/pages/scenario-editor/scenario-editor?id=' + copied.id });
+    wx.navigateTo({ url: '/pages/scenario-editor/scenario-editor?mode=template&id=' + scenario.id });
   }
 });

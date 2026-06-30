@@ -1,5 +1,5 @@
+const { shareAppMessage, shareTimeline } = require('../../utils/share');
 const { getAnyScenarioById, getScenarios } = require('../../data/scenarios');
-const { copyScenarioToCustom } = require('../../utils/storage');
 
 const tabs = [
   { id: 'all', name: '全部' },
@@ -9,16 +9,6 @@ const tabs = [
   { id: 'study', name: '办事' }
 ];
 
-const iconClassMap = {
-  'short-trip': 'bag',
-  'long-trip': 'luggage',
-  documents: 'idcard',
-  declutter: 'basket',
-  'renovation-prep': 'house',
-  moving: 'truck',
-  'adult-hospital': 'medical',
-  exam: 'paper'
-};
 
 function setTabBarSelected(page, selected) {
   if (typeof page.getTabBar === 'function' && page.getTabBar()) {
@@ -33,12 +23,19 @@ function totalItems(scenario) {
 function decorate(scenario) {
   return {
     ...scenario,
-    total: totalItems(scenario),
-    iconClass: iconClassMap[scenario.id] || (scenario.categoryId === 'home' ? 'house' : scenario.categoryId === 'study' ? 'paper' : scenario.categoryId === 'health' ? 'medical' : 'bag')
+    total: totalItems(scenario)
   };
 }
 
 Page({
+  onShareAppMessage() {
+    return shareAppMessage();
+  },
+
+  onShareTimeline() {
+    return shareTimeline();
+  },
+
   data: {
     keyword: '',
     activeTab: 'all',
@@ -91,8 +88,7 @@ Page({
   onUseTemplate(event) {
     const scenario = getAnyScenarioById(event.currentTarget.dataset.id);
     if (!scenario) return;
-    const copied = copyScenarioToCustom(scenario);
-    wx.navigateTo({ url: '/pages/scenario-editor/scenario-editor?id=' + copied.id });
+    wx.navigateTo({ url: '/pages/scenario-editor/scenario-editor?mode=template&id=' + scenario.id });
   },
 
   onCreateCustom() {

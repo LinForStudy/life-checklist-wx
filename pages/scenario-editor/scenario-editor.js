@@ -1,3 +1,4 @@
+const { shareAppMessage, shareTimeline } = require('../../utils/share');
 const { categories, getAnyScenarioById } = require('../../data/scenarios');
 const storage = require('../../utils/storage');
 
@@ -5,7 +6,25 @@ function makeId(prefix) {
   return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
 }
 
-function cloneForEdit(scenario) {
+function cloneTemplateGroups(scenario) {
+  if (!scenario) return [];
+  return (scenario.groups || []).map((group, groupIndex) => ({
+    id: group.id || makeId('group'),
+    title: group.title || `分组 ${groupIndex + 1}`,
+    items: (group.items || []).map((item) => ({
+      id: item.id || makeId('item'),
+      name: item.name || '',
+      custom: false
+    })).filter((item) => item.name)
+  }));
+}
+
+function countDraftItems(form) {
+  return (form.groups || []).reduce((sum, group) => sum + (group.items || []).length, 0);
+}
+
+function cloneForEdit(scenario, options = {}) {
+  const isTemplate = Boolean(options.template);
   if (!scenario) {
     return {
       id: '',
@@ -18,7 +37,7 @@ function cloneForEdit(scenario) {
   return {
     id: scenario.id,
     categoryId: scenario.categoryId || categories[0].id,
-    name: scenario.name || '',
+    name: isTemplate && scenario.name ? `${scenario.name}（我的）` : (scenario.name || ''),
     summary: scenario.summary || '',
     groups: (scenario.groups || []).map((group, groupIndex) => ({
       id: group.id || makeId('group'),
@@ -26,17 +45,28 @@ function cloneForEdit(scenario) {
       items: (group.items || []).map((item) => ({
         id: item.id || makeId('item'),
         name: item.name || '',
-        custom: true
+        custom: !isTemplate
       }))
     }))
   };
 }
 
 Page({
+  onShareAppMessage() {
+    return shareAppMessage();
+  },
+
+  onShareTimeline() {
+    return shareTimeline();
+  },
+
   data: {
     mode: 'create',
     scenarioId: '',
+    isTemplateMode: false,
     form: cloneForEdit(null),
+    templateGroups: [],
+    draftItemCount: 0,
     categories,
     categoryNames: categories.map((item) => item.name),
     selectedCategoryIndex: 0,
@@ -49,13 +79,16 @@ Page({
   onLoad(query) {
     const mode = query.mode || (query.id ? 'edit' : 'create');
     const scenarioId = query.id || '';
+    const isTemplateMode = mode === 'template';
     let form = cloneForEdit(null);
+    let templateGroups = [];
     if (scenarioId) {
       const scenario = getAnyScenarioById(scenarioId);
-      form = cloneForEdit(scenario);
+      form = cloneForEdit(scenario, { template: isTemplateMode });
+      if (isTemplateMode) templateGroups = cloneTemplateGroups(scenario);
     }
     const selectedCategoryIndex = Math.max(0, categories.findIndex((item) => item.id === form.categoryId));
-    this.setData({ mode, scenarioId, form, selectedCategoryIndex });
+    this.setData({ mode, scenarioId, isTemplateMode, form, templateGroups, draftItemCount: countDraftItems(form), selectedCategoryIndex });
   },
 
   onBack() {
@@ -109,9 +142,47 @@ Page({
     this.setData({ [`form.groups[${groupIndex}].items[${itemIndex}].name`]: event.detail.value });
   },
 
+  onRemoveItem(event) {
+    const groupIndex = Number(event.currentTarget.dataset.group);
+    const itemIndex = Number(event.currentTarget.dataset.index);
+    const group = this.data.form.groups[groupIndex];
+    const item = group && group.items[itemIndex];
+    if (!item) return;
+    const groups = this.data.form.groups.map((current, index) => {
+      if (index !== groupIndex) return current;
+      return { ...current, items: current.items.filter((_, idx) => idx !== itemIndex) };
+    });
+    this.setData({ 'form.groups': groups, draftItemCount: countDraftItems({ groups }) });
+    wx.showToast({ title: `已移除「${item.name || '事项'}」`, icon: 'none' });
+  },
+
+  onRestoreAllDefaults() {
+    if (!this.data.isTemplateMode) return;
+    let restoredCount = 0;
+    const groups = this.data.form.groups.map((group) => {
+      const defaults = this.data.templateGroups.find((item) => item.id === group.id);
+      if (!defaults) return group;
+      const existingDefaultIds = group.items.reduce((map, item) => {
+        if (!item.custom) map[item.id] = true;
+        return map;
+      }, {});
+      const restored = defaults.items
+        .filter((item) => !existingDefaultIds[item.id])
+        .map((item) => ({ ...item, custom: false }));
+      restoredCount += restored.length;
+      return restored.length ? { ...group, items: group.items.concat(restored) } : group;
+    });
+    if (!restoredCount) {
+      wx.showToast({ title: '当前清单已是默认完整状态。', icon: 'none' });
+      return;
+    }
+    this.setData({ 'form.groups': groups, draftItemCount: countDraftItems({ groups }) });
+    wx.showToast({ title: `已恢复 ${restoredCount} 个默认事项。`, icon: 'none' });
+  },
+
   onAddGroup() {
     const groups = this.data.form.groups.concat({ id: makeId('group'), title: '新分组', items: [] });
-    this.setData({ 'form.groups': groups, activeGroupMenuIndex: -1 });
+    this.setData({ 'form.groups': groups, draftItemCount: countDraftItems({ groups }), activeGroupMenuIndex: -1 });
   },
 
   onToggleGroupMenu(event) {
@@ -164,6 +235,7 @@ Page({
     const groups = this.data.form.groups.filter((_, idx) => idx !== index);
     this.setData({
       'form.groups': groups,
+      draftItemCount: countDraftItems({ groups }),
       deleteConfirmVisible: false,
       pendingDeleteGroupIndex: -1,
       deleteGroupName: ''
@@ -179,10 +251,11 @@ Page({
         items: group.items.concat({ id: makeId('item'), name: '', custom: true })
       };
     });
-    this.setData({ 'form.groups': groups, activeGroupMenuIndex: -1 });
+    this.setData({ 'form.groups': groups, draftItemCount: countDraftItems({ groups }), activeGroupMenuIndex: -1 });
   },
 
   onItemLongPress(event) {
+    if (this.data.isTemplateMode) return;
     const groupIndex = Number(event.currentTarget.dataset.group);
     const itemIndex = Number(event.currentTarget.dataset.index);
     wx.showActionSheet({
@@ -194,7 +267,7 @@ Page({
           if (index !== groupIndex) return group;
           return { ...group, items: group.items.filter((_, idx) => idx !== itemIndex) };
         });
-        this.setData({ 'form.groups': groups });
+        this.setData({ 'form.groups': groups, draftItemCount: countDraftItems({ groups }) });
       }
     });
   },
