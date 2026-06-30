@@ -6,6 +6,7 @@
     "pages/mine-list/mine-list",
     "pages/scenario-editor/scenario-editor",
     "pages/checklist/checklist",
+    "pages/import-list/import-list",
     "pages/share/share"
   ],
   "window": {

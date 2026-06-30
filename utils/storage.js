@@ -379,6 +379,7 @@ module.exports = {
   resetScenario,
   saveHiddenItemIds,
   saveManagedItems,
+  saveScenarioProgress,
   setFavorite,
   toggleDisabledItem: toggleHiddenItem,
   toggleFavorite,

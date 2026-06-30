@@ -7,7 +7,7 @@
 
   <block wx:else>
     <view class="share-card">
-      <text class="card-kicker">清单小帮手</text>
+      <text class="card-kicker">青柚清单</text>
       <text class="card-title">{{scenario.name}}</text>
       <text class="card-summary">{{scenario.summary}}</text>
 
@@ -27,11 +27,22 @@
       </view>
 
       <view class="pending">
-        <text class="pending-title">{{pendingItems.length ? '未完成重点项' : '全部准备完成'}}</text>
-        <view wx:if="{{pendingItems.length}}" class="pending-list">
-          <text wx:for="{{pendingItems}}" wx:key="id" class="pending-item">{{index + 1}}. {{item.name}}</text>
+        <text class="pending-title">{{groups.length ? '清单项目' : '暂无清单项目'}}</text>
+        <view wx:if="{{groups.length}}" class="full-list">
+          <view wx:for="{{groups}}" wx:key="id" class="share-group">
+            <view class="share-group-head">
+              <text class="share-group-title">{{item.title}}</text>
+              <text class="share-group-count">{{item.items.length}}项</text>
+            </view>
+            <view class="share-items">
+              <view wx:for="{{item.items}}" wx:for-item="ci" wx:key="id" class="share-item {{ci.checked ? 'is-checked' : ''}}">
+                <text class="share-check">{{ci.checked ? '✓' : ''}}</text>
+                <text class="share-item-name">{{ci.name}}</text>
+              </view>
+            </view>
+          </view>
         </view>
-        <text wx:else class="done-copy">可以放心出发或开始办理了。</text>
+        <text wx:else class="done-copy">这张清单还没有项目。</text>
       </view>
     </view>
 
@@ -39,7 +50,7 @@
       <button class="secondary-btn" bindtap="onCopyText">复制摘要</button>
       <button class="primary-btn" bindtap="onSaveImage">保存图片</button>
     </view>
-    <button class="share-btn" open-type="share">转发给朋友</button>
+    <button class="share-btn" bindtap="onSendToFriend">发送给朋友</button>
 
     <canvas class="share-canvas" canvas-id="shareCanvas" style="width: 750px; height: 1100px;"></canvas>
   </block>

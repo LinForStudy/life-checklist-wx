@@ -1,0 +1,38 @@
+<view class="page import-page">
+  <view class="page-title">导入清单</view>
+
+  <view class="intro-card card-surface">
+    <text class="intro-title">粘贴朋友发来的清单文字</text>
+    <text class="intro-copy">支持“青柚清单”复制出来的文本格式。导入后会保存在本机，成为你的清单。</text>
+    <button class="paste-btn" bindtap="onPasteFromClipboard">读取剪贴板</button>
+  </view>
+
+  <view class="option-card card-surface">
+    <text class="option-title">导入进度</text>
+    <view class="mode-segment">
+      <view class="mode-option {{importMode === 'reset' ? 'active' : ''}}" data-mode="reset" bindtap="onSelectMode">
+        <text class="mode-title">重置为未完成</text>
+        <text class="mode-copy">适合朋友重新开始勾选</text>
+      </view>
+      <view class="mode-option {{importMode === 'keep' ? 'active' : ''}}" data-mode="keep" bindtap="onSelectMode">
+        <text class="mode-title">保留勾选状态</text>
+        <text class="mode-copy">保留文字里的 [x] 进度</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="input-card card-surface">
+    <textarea class="import-input" value="{{rawText}}" placeholder="粘贴完整清单文字" maxlength="-1" bindinput="onTextInput" />
+  </view>
+
+  <view wx:if="{{preview}}" class="preview-card card-surface">
+    <text class="preview-title">{{preview.name}}</text>
+    <text class="preview-copy">识别到 {{preview.groupCount}} 个分组，{{preview.itemCount}} 个项目，{{preview.checkedCount}} 个已完成。</text>
+  </view>
+
+
+  <view class="bottom-actions">
+    <button class="secondary-btn" bindtap="onCancel">取消</button>
+    <button class="primary-btn" bindtap="onImport">导入清单</button>
+  </view>
+</view>

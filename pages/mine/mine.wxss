@@ -137,6 +137,25 @@
   box-shadow: 0 10rpx 0 #FFFFFF;
 }
 
+.menu-icon.import::before {
+  left: 17rpx;
+  top: 12rpx;
+  width: 24rpx;
+  height: 24rpx;
+  border-left: 5rpx solid #FFFFFF;
+  border-bottom: 5rpx solid #FFFFFF;
+  transform: rotate(-45deg);
+}
+
+.menu-icon.import::after {
+  left: 18rpx;
+  bottom: 12rpx;
+  width: 24rpx;
+  height: 5rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+}
+
 .menu-icon.favorite::before {
   left: 15rpx;
   top: 13rpx;

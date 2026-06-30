@@ -14,7 +14,6 @@
       </view>
       <view class="topbar-actions">
         <view class="pill-btn {{favorite ? 'is-on' : ''}}" bindtap="onToggleFavorite">{{favorite ? '已收藏' : '收藏'}}</view>
-        <view wx:if="{{isCustomScenario}}" class="pill-btn" bindtap="onToggleEdit">编辑</view>
       </view>
     </view>
 

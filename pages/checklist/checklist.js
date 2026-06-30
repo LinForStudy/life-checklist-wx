@@ -1,3 +1,4 @@
+const { shareAppMessage, shareTimeline } = require('../../utils/share');
 const { getAnyScenarioById } = require('../../data/scenarios');
 const storage = require('../../utils/storage');
 const getScenarioProgress = storage.getScenarioProgress;
@@ -88,6 +89,14 @@ function flattenManagedCustomItems(groups) {
 }
 
 Page({
+  onShareAppMessage() {
+    return shareAppMessage();
+  },
+
+  onShareTimeline() {
+    return shareTimeline();
+  },
+
   data: {
     scenarioId: '',
     scenario: null,

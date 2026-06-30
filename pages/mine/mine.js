@@ -1,3 +1,4 @@
+const { shareAppMessage, shareTimeline } = require('../../utils/share');
 const { getAllScenarios, getCategoryMap } = require('../../data/scenarios');
 const {
   clearAllData,
@@ -36,6 +37,14 @@ function setTabBarSelected(page, selected) {
 }
 
 Page({
+  onShareAppMessage() {
+    return shareAppMessage();
+  },
+
+  onShareTimeline() {
+    return shareTimeline();
+  },
+
   data: {
     favoriteScenarios: [],
     editedScenarios: [],
@@ -72,6 +81,7 @@ Page({
       customScenarios,
       menuItems: [
         { key: 'mine', icon: 'list', title: '\u6211\u7684\u6e05\u5355', count: customScenarios.length + '\u4e2a' },
+        { key: 'import', icon: 'import', title: '\u5bfc\u5165\u6e05\u5355', count: '\u7c98\u8d34\u6587\u5b57' },
         { key: 'favorite', icon: 'star', title: '\u6536\u85cf\u573a\u666f', count: favoriteScenarios.length + '\u4e2a' },
         { key: 'template', icon: 'template', title: '\u81ea\u5b9a\u4e49\u6a21\u677f', count: customScenarios.length + '\u4e2a' },
         { key: 'edited', icon: 'edited', title: '\u5df2\u7f16\u8f91\u6e05\u5355', count: editedScenarios.length + '\u4e2a' }
@@ -81,6 +91,10 @@ Page({
 
   onMenuTap(event) {
     const key = event.currentTarget.dataset.key;
+    if (key === 'import') {
+      wx.navigateTo({ url: '/pages/import-list/import-list' });
+      return;
+    }
     wx.navigateTo({ url: '/pages/mine-list/mine-list?type=' + key });
   },
 
