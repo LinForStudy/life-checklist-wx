@@ -114,6 +114,30 @@
   font-weight: 900;
 }
 
+.scenario-title-line {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 0;
+}
+
+.scenario-title-line .scenario-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scenario-badge {
+  flex: none;
+  padding: 5rpx 12rpx;
+  border-radius: 999rpx;
+  color: #14785F;
+  font-size: 21rpx;
+  font-weight: 900;
+  background: #EAF5F0;
+}
 .scenario-summary,
 .scenario-count,
 .empty-copy {

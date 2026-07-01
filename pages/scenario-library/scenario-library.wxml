@@ -21,7 +21,10 @@
     <view wx:for="{{filteredScenarios}}" wx:key="id" class="scenario-row card-surface" data-id="{{item.id}}" bindtap="onUseTemplate">
       <image class="scene-icon" src="{{item.iconPath}}" mode="aspectFit" />
       <view class="scenario-main">
-        <text class="scenario-name">{{item.name}}</text>
+        <view class="scenario-title-line">
+          <text class="scenario-name">{{item.name}}</text>
+          <text wx:if="{{item.badge}}" class="scenario-badge">{{item.badge}}</text>
+        </view>
         <text class="scenario-summary">{{item.summary}}</text>
       </view>
       <text class="scenario-count">{{item.total}}项</text>

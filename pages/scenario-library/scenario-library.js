@@ -4,6 +4,7 @@ const { getAnyScenarioById, getScenarios } = require('../../data/scenarios');
 const tabs = [
   { id: 'all', name: '全部' },
   { id: 'travel', name: '出行' },
+  { id: 'growth', name: '成长' },
   { id: 'home', name: '家庭' },
   { id: 'health', name: '母婴' },
   { id: 'study', name: '办事' }
@@ -44,12 +45,19 @@ Page({
     filteredScenarios: []
   },
 
-  onLoad() {
+  onLoad(query = {}) {
+    if (query.category) this.setData({ activeTab: query.category });
     this.refresh();
   },
 
   onShow() {
     setTabBarSelected(this, 1);
+    const app = getApp();
+    const pendingCategory = app.globalData && app.globalData.libraryCategory;
+    if (pendingCategory) {
+      app.globalData.libraryCategory = '';
+      this.setData({ activeTab: pendingCategory });
+    }
     this.refresh();
   },
 

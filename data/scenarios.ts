@@ -18,6 +18,8 @@ export interface Scenario {
   groups: ChecklistGroup[];
   icon?: string;
   iconPath?: string;
+  badge?: string;
+  isRecommended?: boolean;
   customScenario?: boolean;
 }
 
@@ -31,14 +33,16 @@ export const categories: ScenarioCategory[] = [
   { id: 'travel', name: '出行', hint: '旅行、露营、出差、带娃出门' },
   { id: 'home', name: '家庭', hint: '搬家、装修、整理、聚会采购' },
   { id: 'health', name: '母婴健康', hint: '待产、住院、体检、常备药箱' },
-  { id: 'study', name: '学习办事', hint: '开学、考试、入职、证件办理' }
+  { id: 'study', name: '学习办事', hint: '开学、考试、入职、证件办理' },
+  { id: 'growth', name: '成长陪伴', hint: '安全、习惯、阅读、亲子沟通' }
 ];
 
 export const categoryIconMap: Record<string, string> = {
   travel: 'travel-bag',
   home: 'house',
   health: 'medical-kit',
-  study: 'exam-paper'
+  study: 'exam-paper',
+  growth: 'growth'
 };
 
 export const scenarioIconMap: Record<string, string> = {
@@ -65,7 +69,14 @@ export const scenarioIconMap: Record<string, string> = {
   'school-start': 'school-bag',
   exam: 'exam-paper',
   onboarding: 'briefcase',
-  documents: 'id-card'
+  documents: 'id-card',
+  'summer-companion': 'growth',
+  'summer-safety': 'growth',
+  'parent-child-mental-safety': 'growth',
+  'reading-expression': 'exam-paper',
+  'writing-study-habits': 'exam-paper',
+  'screen-time-management': 'growth',
+  'school-ready': 'school-bag'
 };
 
 // Runtime uses data/scenarios.js in the mini program. This file keeps the

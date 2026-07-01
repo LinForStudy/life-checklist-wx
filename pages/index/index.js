@@ -2,7 +2,7 @@ const { shareAppMessage, shareTimeline } = require('../../utils/share');
 const { getAllScenarios, getAnyScenarioById, getCategoryMap, getScenarios } = require('../../data/scenarios');
 const { getMeta } = require('../../utils/storage');
 
-const COMMON_IDS = ['short-trip', 'long-trip', 'documents', 'renovation-prep', 'moving', 'declutter'];
+const COMMON_IDS = ['short-trip', 'long-trip', 'summer-companion', 'documents', 'renovation-prep', 'moving'];
 
 function countVisibleItems(scenario, progress) {
   const hidden = progress.hiddenItemIds || progress.disabledItems || [];
@@ -120,6 +120,13 @@ Page({
   },
 
   onGoLibrary() {
+    wx.switchTab({ url: '/pages/scenario-library/scenario-library' });
+  },
+
+  onOpenGrowth() {
+    const app = getApp();
+    app.globalData = app.globalData || {};
+    app.globalData.libraryCategory = 'growth';
     wx.switchTab({ url: '/pages/scenario-library/scenario-library' });
   },
 

@@ -39,6 +39,18 @@
     </button>
   </view>
 
+  <view class="growth-card card-surface" bindtap="onOpenGrowth">
+    <view class="growth-copy">
+      <view class="growth-title-line">
+        <text class="growth-title">成长陪伴</text>
+        <text class="growth-badge">推荐</text>
+      </view>
+      <text class="growth-subtitle">暑假和日常怎么安排？</text>
+      <text class="growth-desc">安全、阅读、习惯和亲子沟通，一张清单理清楚。</text>
+    </view>
+    <view class="growth-arrow" aria-hidden="true">›</view>
+  </view>
+
   <view class="search-bar">
     <view class="search-draw"></view>
     <input value="{{keyword}}" placeholder="搜索场景或清单" confirm-type="search" bindinput="onSearchInput" />
