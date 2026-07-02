@@ -88,6 +88,50 @@ function flattenManagedCustomItems(groups) {
   }, []);
 }
 
+function pad2(value) {
+  return value < 10 ? `0${value}` : String(value);
+}
+
+function formatDate(date) {
+  return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+}
+
+function formatTime(date) {
+  return `${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+}
+
+function getDefaultReminderTime() {
+  const date = new Date(Date.now() + 60 * 60 * 1000);
+  date.setMinutes(0, 0, 0);
+  return {
+    date: formatDate(date),
+    time: formatTime(date)
+  };
+}
+
+function parseReminderDateTime(dateValue, timeValue) {
+  const dateParts = String(dateValue || '').split('-').map(Number);
+  const timeParts = String(timeValue || '').split(':').map(Number);
+  if (dateParts.length !== 3 || timeParts.length !== 2) return null;
+  const date = new Date(dateParts[0], dateParts[1] - 1, dateParts[2], timeParts[0], timeParts[1], 0, 0);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function buildCalendarDescription(scenario, groups, doneCount, totalCount) {
+  const allItems = flattenItems(groups);
+  const remainingItems = allItems.filter((item) => !item.checked);
+  const listedItems = remainingItems.length ? remainingItems : allItems;
+  const lines = [];
+  if (scenario.summary) lines.push(scenario.summary);
+  lines.push(`进度：${doneCount}/${totalCount}`);
+  lines.push(remainingItems.length ? '待确认事项：' : '清单事项：');
+  listedItems.slice(0, 50).forEach((item, index) => {
+    lines.push(`${index + 1}. ${item.name}`);
+  });
+  if (listedItems.length > 50) lines.push(`还有 ${listedItems.length - 50} 项可回到青柚清单查看。`);
+  return lines.join('\n');
+}
+
 Page({
   onShareAppMessage() {
     return shareAppMessage();
@@ -112,6 +156,11 @@ Page({
     manageGroups: [],
     manageNewItemName: '',
     manageSelectedCategoryIndex: 0,
+    calendarPanelVisible: false,
+    calendarDate: '',
+    calendarTime: '',
+    minCalendarDate: '',
+    addingCalendar: false,
     isCustomScenario: false,
     progress: null
   },
@@ -172,6 +221,7 @@ Page({
     this.setData({
       managingItems: true,
       manageGroups: buildManageGroups(scenario, progress),
+      calendarPanelVisible: false,
       manageNewItemName: '',
       manageSelectedCategoryIndex: 0
     });
@@ -179,6 +229,62 @@ Page({
 
   onCancelManageItems() {
     this.setData({ managingItems: false, manageGroups: [], manageNewItemName: '' });
+  },
+
+  onOpenCalendarPanel() {
+    const reminder = getDefaultReminderTime();
+    this.setData({
+      calendarPanelVisible: true,
+      calendarDate: this.data.calendarDate || reminder.date,
+      calendarTime: this.data.calendarTime || reminder.time,
+      minCalendarDate: formatDate(new Date())
+    });
+  },
+
+  onCancelCalendarPanel() {
+    this.setData({ calendarPanelVisible: false, addingCalendar: false });
+  },
+
+  onCalendarDateChange(event) {
+    this.setData({ calendarDate: event.detail.value });
+  },
+
+  onCalendarTimeChange(event) {
+    this.setData({ calendarTime: event.detail.value });
+  },
+
+  onAddToCalendar() {
+    if (this.data.addingCalendar) return;
+    if (typeof wx.addPhoneCalendar !== 'function') {
+      wx.showToast({ title: '当前微信版本暂不支持', icon: 'none' });
+      return;
+    }
+    const startDate = parseReminderDateTime(this.data.calendarDate, this.data.calendarTime);
+    if (!startDate) {
+      wx.showToast({ title: '请选择提醒时间', icon: 'none' });
+      return;
+    }
+    if (startDate.getTime() < Date.now() - 60 * 1000) {
+      wx.showToast({ title: '请选择之后的时间', icon: 'none' });
+      return;
+    }
+    const endDate = new Date(startDate.getTime() + 30 * 60 * 1000);
+    this.setData({ addingCalendar: true });
+    wx.addPhoneCalendar({
+      title: `${this.data.scenario.name}提醒`,
+      startTime: Math.floor(startDate.getTime() / 1000),
+      endTime: Math.floor(endDate.getTime() / 1000),
+      description: buildCalendarDescription(this.data.scenario, this.data.groups, this.data.doneCount, this.data.totalCount),
+      alarmOffset: 0,
+      success: () => {
+        this.setData({ calendarPanelVisible: false, addingCalendar: false });
+        wx.showToast({ title: '已添加到手机日历', icon: 'none' });
+      },
+      fail: () => {
+        this.setData({ addingCalendar: false });
+        wx.showToast({ title: '没有添加成功，可以稍后再试', icon: 'none' });
+      }
+    });
   },
 
   onToggleManagedDefault(event) {

@@ -4,7 +4,7 @@
   <view class="hero card-surface">
     <view class="hero-copy">
       <text class="hero-title">把要带、要办、要确认的事放进一张清单</text>
-      <text class="hero-subtitle">出门、搬家、住院、开学前，快速生成不漏项清单。</text>
+      <text class="hero-subtitle">出门前、搬家时、开学前，把容易忘的事先列好。</text>
     </view>
     <view class="hero-art" aria-hidden="true">
       <view class="board">

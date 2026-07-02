@@ -5,6 +5,7 @@
 .topbar,
 .progress-panel,
 .manage-panel,
+.calendar-panel,
 .group,
 .empty {
   margin-top: 20rpx;
@@ -34,6 +35,7 @@
 .picker-row,
 .empty-copy,
 .manage-copy,
+.calendar-copy,
 .row-tag {
   display: block;
   color: #786f63;
@@ -131,6 +133,7 @@
 .quick-actions,
 .actions,
 .manage-head-actions,
+.calendar-actions,
 .input-row {
   display: flex;
   gap: 14rpx;
@@ -138,6 +141,7 @@
 }
 
 .quick-actions {
+  flex-wrap: wrap;
   margin-top: 20rpx;
 }
 
@@ -165,11 +169,55 @@
 
 .quick-actions button,
 .actions button,
-.manage-head-actions button {
+.manage-head-actions button,
+.calendar-actions button {
   flex: 1;
   min-width: 0;
 }
 
+.quick-actions button {
+  flex-basis: 220rpx;
+}
+
+.calendar-head {
+  margin-bottom: 18rpx;
+}
+
+.calendar-title {
+  display: block;
+  color: #22312e;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.calendar-copy {
+  margin-top: 8rpx;
+  font-size: 25rpx;
+  line-height: 1.45;
+}
+
+.calendar-pickers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14rpx;
+}
+
+.calendar-picker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76rpx;
+  box-sizing: border-box;
+  padding: 0 20rpx;
+  border-radius: 12rpx;
+  color: #786f63;
+  font-size: 25rpx;
+  background: #f7f3ea;
+}
+
+.calendar-actions {
+  margin-top: 18rpx;
+}
 .manage-head {
   margin-bottom: 20rpx;
 }
@@ -350,6 +398,7 @@
 .secondary-btn:active,
 .check-main:active,
 .text-action:active,
-.manage-row:active {
+.manage-row:active,
+.calendar-picker-row:active {
   transform: scale(0.985);
 }

@@ -34,9 +34,33 @@
       <button wx:if="{{!isCustomScenario}}" class="secondary-btn" bindtap="onOpenManageItems">管理清单项</button>
       <button wx:if="{{isCustomScenario}}" class="secondary-btn" bindtap="onToggleEdit">编辑清单</button>
       <button wx:if="{{isCustomScenario}}" class="secondary-btn" bindtap="onResetScenario">重置进度</button>
+      <button class="secondary-btn" bindtap="onOpenCalendarPanel">日历提醒</button>
       <button class="primary-btn" bindtap="onOpenShare">分享</button>
     </view>
-
+    <view class="calendar-panel" wx:if="{{calendarPanelVisible && !managingItems}}">
+      <view class="calendar-head">
+        <text class="calendar-title">添加到手机日历</text>
+        <text class="calendar-copy">选择一个提醒时间，会把清单标题和未完成事项写入日历备注。</text>
+      </view>
+      <view class="calendar-pickers">
+        <picker mode="date" value="{{calendarDate}}" start="{{minCalendarDate}}" bindchange="onCalendarDateChange">
+          <view class="calendar-picker-row">
+            <text>日期</text>
+            <text class="picker-value">{{calendarDate}}</text>
+          </view>
+        </picker>
+        <picker mode="time" value="{{calendarTime}}" bindchange="onCalendarTimeChange">
+          <view class="calendar-picker-row">
+            <text>时间</text>
+            <text class="picker-value">{{calendarTime}}</text>
+          </view>
+        </picker>
+      </view>
+      <view class="calendar-actions">
+        <button class="secondary-btn" bindtap="onCancelCalendarPanel">取消</button>
+        <button class="primary-btn" loading="{{addingCalendar}}" bindtap="onAddToCalendar">添加到日历</button>
+      </view>
+    </view>
     <view class="manage-panel" wx:if="{{managingItems}}">
       <view class="manage-head">
         <text class="manage-title">管理清单项</text>
