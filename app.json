@@ -15,6 +15,11 @@
     "navigationBarTextStyle": "black",
     "backgroundColor": "#F7F3EA"
   },
+  "permission": {
+    "scope.addPhoneCalendar": {
+      "desc": "用于把清单添加到手机日历提醒"
+    }
+  },
   "tabBar": {
     "custom": true,
     "color": "#6F746F",

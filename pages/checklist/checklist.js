@@ -132,6 +132,16 @@ function buildCalendarDescription(scenario, groups, doneCount, totalCount) {
   return lines.join('\n');
 }
 
+function getCalendarFailMessage(error) {
+  const message = String((error && error.errMsg) || error || '').toLowerCase();
+  if (message.indexOf('auth') >= 0 || message.indexOf('deny') >= 0 || message.indexOf('permission') >= 0) {
+    return '需要允许日历权限后再添加';
+  }
+  if (message.indexOf('not support') >= 0 || message.indexOf('unsupported') >= 0 || message.indexOf('invalid api') >= 0) {
+    return '当前手机暂不支持添加日历';
+  }
+  return '没有添加成功，可以稍后再试';
+}
 Page({
   onShareAppMessage() {
     return shareAppMessage();
@@ -269,21 +279,47 @@ Page({
       return;
     }
     const endDate = new Date(startDate.getTime() + 30 * 60 * 1000);
+    const addCalendar = () => {
+      wx.addPhoneCalendar({
+        title: `${this.data.scenario.name}提醒`,
+        startTime: Math.floor(startDate.getTime() / 1000),
+        endTime: Math.floor(endDate.getTime() / 1000),
+        description: buildCalendarDescription(this.data.scenario, this.data.groups, this.data.doneCount, this.data.totalCount),
+        alarmOffset: 0,
+        success: () => {
+          this.setData({ calendarPanelVisible: false, addingCalendar: false });
+          wx.showToast({ title: '已添加到手机日历', icon: 'none' });
+        },
+        fail: (error) => {
+          console.warn('添加日历失败', error);
+          this.setData({ addingCalendar: false });
+          wx.showToast({ title: getCalendarFailMessage(error), icon: 'none' });
+        }
+      });
+    };
     this.setData({ addingCalendar: true });
-    wx.addPhoneCalendar({
-      title: `${this.data.scenario.name}提醒`,
-      startTime: Math.floor(startDate.getTime() / 1000),
-      endTime: Math.floor(endDate.getTime() / 1000),
-      description: buildCalendarDescription(this.data.scenario, this.data.groups, this.data.doneCount, this.data.totalCount),
-      alarmOffset: 0,
-      success: () => {
-        this.setData({ calendarPanelVisible: false, addingCalendar: false });
-        wx.showToast({ title: '已添加到手机日历', icon: 'none' });
+    if (typeof wx.getSetting !== 'function') {
+      addCalendar();
+      return;
+    }
+    wx.getSetting({
+      success: (res) => {
+        const authSetting = res.authSetting || {};
+        if (authSetting['scope.addPhoneCalendar'] === false && typeof wx.openSetting === 'function') {
+          this.setData({ addingCalendar: false });
+          wx.showModal({
+            title: '需要日历权限',
+            content: '请允许日历权限后再添加提醒。',
+            confirmText: '去设置',
+            success: (modalRes) => {
+              if (modalRes.confirm) wx.openSetting({});
+            }
+          });
+          return;
+        }
+        addCalendar();
       },
-      fail: () => {
-        this.setData({ addingCalendar: false });
-        wx.showToast({ title: '没有添加成功，可以稍后再试', icon: 'none' });
-      }
+      fail: () => addCalendar()
     });
   },
 
